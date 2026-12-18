@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7656d6">
+<meta name="description" content="Colorir Kids & Art — sua imaginação, suas cores!">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Colorir Kids & Art</title>
+<style>
+:root{--purple:#7656d6;--ink:#30264a;--pink:#ff7eaa;--yellow:#ffd45c;--mint:#6dd6b2;--sky:#70c9f2;--paper:#fffaf4}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(145deg,#fff1f5,#f0edff 55%,#eafaff);color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}.app{max-width:980px;margin:auto;padding:16px 16px 32px}
+header{display:flex;align-items:center;gap:12px;margin:8px 0 18px}.logo{width:54px;height:54px;border-radius:18px;background:white;display:grid;place-items:center;font-size:29px;box-shadow:0 5px 15px #7656d622}.brand h1{font-size:clamp(20px,4vw,28px);margin:0;color:#5b3caa}.brand p{margin:2px 0 0;color:#826f9e;font-size:13px}
+.hero{background:#fff;border-radius:26px;padding:20px;box-shadow:0 10px 30px #7656d615;margin-bottom:18px}.hero h2{margin:0 0 5px;font-size:23px}.hero p{margin:0;color:#776b8b}.section-title{font-size:18px;margin:20px 2px 12px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.category{background:white;border-radius:20px;padding:14px 10px;text-align:center;box-shadow:0 6px 20px #7656d610}.category .emoji{font-size:34px}.category strong{display:block;margin-top:5px}.category small{color:#857b95}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.card{background:white;border-radius:20px;padding:10px;text-align:left;box-shadow:0 6px 20px #7656d610}.thumb{height:130px;background:#fff9ee;border-radius:14px;display:grid;place-items:center}.thumb svg{width:100%;height:100%;padding:10px}.card strong{display:block;padding:8px 4px 2px}.card small{color:#857b95;padding:0 4px}
+.primary,.secondary,.tool{border-radius:14px;padding:11px 15px;font-weight:700}.primary{background:var(--purple);color:white}.secondary{background:#f0eaff;color:#6545b8}.screen{display:none}.screen.active{display:block}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.topbar h2{font-size:19px;margin:0}.workspace{background:white;border-radius:24px;padding:12px;box-shadow:0 8px 25px #7656d615}.canvas-wrap{background:#fffdf8;border-radius:17px;min-height:300px;display:grid;place-items:center;overflow:hidden}.canvas-wrap svg{width:min(100%,650px);height:auto;max-height:62vh;touch-action:manipulation}.paintable{fill:white;stroke:#302b38;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;cursor:pointer;transition:fill .1s}.paintable:focus{outline:none;stroke:#7656d6;stroke-width:6}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tool{background:#f2eff8;color:#574a70}.tool.active{background:#7656d6;color:white}.palette{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:8px 0}.swatch{width:34px;height:34px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #ddd}.swatch.selected{box-shadow:0 0 0 3px var(--purple)}.hint{font-size:12px;color:#80758f;margin:8px 2px}.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.saved{background:white;border-radius:16px;padding:10px}.saved img{width:100%;border-radius:10px}.saved button{margin-top:8px}.empty{background:#fff;border-radius:20px;padding:28px;text-align:center;color:#81748f}
+footer{text-align:center;color:#8b7e9c;font-size:12px;padding:24px 5px}
+@media(max-width:520px){.categories{grid-template-columns:repeat(3,1fr)}.category{padding:10px 4px}.category .emoji{font-size:27px}.hero{padding:17px}.canvas-wrap{min-height:260px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">🎨</div><div class="brand"><h1>Colorir Kids & Art</h1><p>Sua imaginação, suas cores!</p></div></header>
+<main>
+<section id="home" class="screen active">
+ <div class="hero"><h2>Vamos colorir? ✨</h2><p>Escolha um desenho, toque nas partes e crie sua própria obra de arte.</p></div>
+ <h3 class="section-title">Explore por estilo</h3>
+ <div class="categories">
+  <div class="category"><div class="emoji">🐣</div><strong>Infantil</strong><small>Simples e fofo</small></div>
+  <div class="category"><div class="emoji">🦄</div><strong>Aventura</strong><small>Imaginação</small></div>
+  <div class="category"><div class="emoji">🌸</div><strong>Arte & formas</strong><small>Mais detalhes</small></div>
+ </div>
+ <h3 class="section-title">Escolha um desenho</h3>
+ <div class="cards" id="drawingCards"></div>
+ <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="secondary" onclick="showGallery()">🖼️ Minha galeria</button></div>
+</section>
+<section id="paint" class="screen">
+ <div class="topbar"><button class="secondary" onclick="goHome()">← Voltar</button><h2 id="drawingTitle">Meu desenho</h2><button class="primary" onclick="saveArtwork()">Salvar</button></div>
+ <div class="workspace">
+  <div class="canvas-wrap" id="canvasWrap"></div>
+  <div class="tools">
+   <button class="tool active" id="paintTool" onclick="setTool('paint')">🖌️ Pintar</button>
+   <button class="tool" id="eraserTool" onclick="setTool('eraser')">🧽 Borracha</button>
+   <button class="tool" onclick="undo()">↶ Desfazer</button>
+   <button class="tool" onclick="resetDrawing()">Limpar</button>
+  </div>
+  <strong>Escolha uma cor</strong>
+  <div class="palette" id="palette"></div>
+  <p class="hint">Dica: toque em uma região fechada do desenho para preenchê-la. Seu trabalho fica neste aparelho quando você salva.</p>
+ </div>
+</section>
+<section id="gallery" class="screen">
+ <div class="topbar"><button class="secondary" onclick="goHome()">← Início</button><h2>Minha galeria</h2><span></span></div>
+ <div id="galleryItems"></div>
+</section>
+</main>
+<footer>Colorir Kids & Art • Criatividade com segurança 💜<br>Versão de demonstração — sem cadastro e sem anúncios.</footer>
+</div>
+<script>
+const drawings=[
+ {id:'butterfly',name:'Borboleta feliz',level:'Infantil',emoji:'🦋',svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 420"><g stroke="#302b38" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path class="paintable" d="M244 195 C175 65 48 55 58 170 C65 240 153 245 235 222Z"/><path class="paintable" d="M256 195 C325 65 452 55 442 170 C435 240 347 245 265 222Z"/><path class="paintable" d="M240 225 C155 205 90 270 135 335 C170 380 225 300 248 245Z"/><path class="paintable" d="M260 225 C345 205 410 270 365 335 C330 380 275 300 252 245Z"/><ellipse class="paintable" cx="250" cy="218" rx="20" ry="75"/><path class="paintable" d="M243 145 Q205 85 190 105 M257 145 Q295 85 310 105" fill="none"/><circle class="paintable" cx="250" cy="137" r="15"/><circle cx="244" cy="134" r="3" fill="#302b38"/><circle cx="256" cy="134" r="3" fill="#302b38"/><path d="M245 143 Q250 150 255 143" fill="none"/></g></svg>`},
+ {id:'rocket',name:'Foguete espacial',level:'Aventura',emoji:'🚀',svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 420"><g stroke="#302b38" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path class="paintable" d="M250 45 C170 120 175 255 210 300 L290 300 C325 255 330 120 250 45Z"/><circle class="paintable" cx="250" cy="175" r="38"/><path class="paintable" d="M210 250 L145 315 L215 300Z"/><path class="paintable" d="M290 250 L355 315 L285 300Z"/><path class="paintable" d="M225 300 L215 365 Q250 340 250 365 Q250 340 285 365 L275 300Z"/><path class="paintable" d="M225 365 Q250 395 275 365 Q260 405 250 405 Q240 405 225 365Z"/><path class="paintable" d="M80 90 l12 25 25 12 -25 12 -12 25 -12 -25 -25 -12 25 -12Z"/><path class="paintable" d="M390 90 l10 20 20 10 -20 10 -10 20 -10 -20 -20 -10 20 -10Z"/><circle class="paintable" cx="95" cy="280" r="22"/><circle class="paintable" cx="405" cy="270" r="15"/></g></svg>`},
+ {id:'flower',name:'Jardim de flores',level:'Arte & formas',emoji:'🌼',svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 420"><g stroke="#302b38" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path class="paintable" d="M250 220 Q235 285 250 380 L265 380 Q255 285 250 220Z"/><path class="paintable" d="M250 305 Q170 245 145 300 Q190 355 250 320Z"/><path class="paintable" d="M258 335 Q330 265 365 315 Q330 370 258 350Z"/><circle class="paintable" cx="250" cy="145" r="38"/><ellipse class="paintable" cx="250" cy="78" rx="30" ry="48"/><ellipse class="paintable" cx="250" cy="212" rx="30" ry="48"/><ellipse class="paintable" cx="183" cy="145" rx="48" ry="30"/><ellipse class="paintable" cx="317" cy="145" rx="48" ry="30"/><ellipse class="paintable" cx="202" cy="98" rx="30" ry="42" transform="rotate(-45 202 98)"/><ellipse class="paintable" cx="298" cy="98" rx="30" ry="42" transform="rotate(45 298 98)"/><ellipse class="paintable" cx="202" cy="192" rx="30" ry="42" transform="rotate(45 202 192)"/><ellipse class="paintable" cx="298" cy="192" rx="30" ry="42" transform="rotate(-45 298 192)"/><path class="paintable" d="M70 380 Q250 345 430 380 L430 405 L70 405Z"/></g></svg>`}
+];
+const colors=['#ff6b6b','#ff9f43','#ffd93d','#6bcB77','#4d96ff','#845ec2','#f78fb3','#8bd3dd','#9bdeac','#c7a4ff','#a87952','#302b38','#ffffff'];
+let currentColor=colors[0],tool='paint',history=[],current=null;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function goHome(){show('home')}
+function showGallery(){renderGallery();show('gallery')}
+function renderCards(){document.getElementById('drawingCards').innerHTML=drawings.map(d=>`<button class="card" onclick="openDrawing('${d.id}')"><div class="thumb">${d.svg}</div><strong>${d.emoji} ${d.name}</strong><small>${d.level}</small></button>`).join('')}
+function renderPalette(){document.getElementById('palette').innerHTML=colors.map(c=>`<button class="swatch ${c===currentColor?'selected':''}" style="background:${c}" aria-label="Cor ${c}" onclick="chooseColor('${c}')"></button>`).join('')}
+function chooseColor(c){currentColor=c;renderPalette()}
+function setTool(t){tool=t;document.getElementById('paintTool').classList.toggle('active',t==='paint');document.getElementById('eraserTool').classList.toggle('active',t==='eraser')}
+function openDrawing(id){current=drawings.find(d=>d.id===id);history=[];document.getElementById('drawingTitle').textContent=current.name;document.getElementById('canvasWrap').innerHTML=current.svg;bindRegions();renderPalette();setTool('paint');show('paint')}
+function bindRegions(){document.querySelectorAll('#canvasWrap .paintable').forEach(el=>{el.addEventListener('click',()=>{history.push({el,fill:el.getAttribute('fill')||'white'});el.setAttribute('fill',tool==='eraser'?'white':currentColor)})})}
+function undo(){const last=history.pop();if(last)last.el.setAttribute('fill',last.fill)}
+function resetDrawing(){if(!current)return;openDrawing(current.id)}
+function saveArtwork(){if(!current)return;const svg=document.querySelector('#canvasWrap svg').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');const data='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));const saved=JSON.parse(localStorage.getItem('cka_gallery')||'[]');saved.unshift({name:current.name,date:new Date().toLocaleDateString('pt-BR'),data});localStorage.setItem('cka_gallery',JSON.stringify(saved.slice(0,30)));alert('Desenho salvo na sua galeria deste aparelho!')}
+function renderGallery(){const items=JSON.parse(localStorage.getItem('cka_gallery')||'[]');const el=document.getElementById('galleryItems');if(!items.length){el.innerHTML='<div class="empty"><div style="font-size:42px">🖼️</div><h3>Sua galeria está esperando!</h3><p>Quando você salvar um desenho, ele aparecerá aqui.</p></div>';return}el.innerHTML='<div class="gallery-grid">'+items.map((x,i)=>`<div class="saved"><img src="${x.data}" alt="Desenho colorido"><strong>${x.name}</strong><small style="display:block">${x.date}</small><button class="secondary" onclick="downloadSaved(${i})">Baixar imagem</button></div>`).join('')+'</div>'}
+function downloadSaved(i){const items=JSON.parse(localStorage.getItem('cka_gallery')||'[]');const a=document.createElement('a');a.href=items[i].data;a.download='meu-desenho.svg';a.click()}
+renderCards();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

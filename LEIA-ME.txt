@@ -1,0 +1,27 @@
+# Colorir Kids & Art — versão inicial
+
+## Conteúdo
+- `index.html`: aplicativo responsivo com três desenhos para colorir.
+- `manifest.webmanifest`: configuração para instalação como PWA.
+- `sw.js`: cache básico para funcionamento offline após a primeira visita.
+
+## Como testar
+1. Extraia o ZIP.
+2. Abra `index.html` no navegador para testar as funções principais.
+3. Para instalar como PWA, publique os arquivos em uma hospedagem HTTPS (por exemplo, GitHub Pages) e abra o endereço no celular.
+4. No Android, use o menu do navegador > Instalar aplicativo/Adicionar à tela inicial.
+5. No iPhone, abra no Safari > Compartilhar > Adicionar à Tela de Início.
+
+## Recursos incluídos
+- Pintura por toque em regiões vetoriais SVG.
+- Paleta de cores.
+- Borracha, desfazer e limpar.
+- Salvamento local e galeria.
+- Sem cadastro, anúncios, rastreamento ou coleta de dados.
+
+## Limitações desta versão
+- É um protótipo funcional inicial, ainda sem publicação nas lojas.
+- A galeria usa armazenamento local do navegador; limpar os dados do navegador pode apagar os desenhos.
+- A experiência de instalação e o cache offline precisam ser testados em hospedagem HTTPS.
+- Antes de direcionar a crianças, faça revisão de acessibilidade, segurança, privacidade, testes em aparelhos reais e adequação às políticas das lojas.
+- O SVG é uma primeira técnica de pintura; futuras coleções devem ser desenhadas e testadas para que cada região seja fechada e fácil de tocar.
